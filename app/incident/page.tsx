@@ -114,7 +114,17 @@ export default function IncidentPage() {
                         </div>
                     )}
 
-                    {!loading && result && (
+                    {/* ⚠️ ERROR HANDLING */}
+                    {!loading && result && result.error && (
+                        <div className="h-full flex flex-col items-center justify-center text-red-500 border-2 border-dashed border-red-200 rounded-2xl p-8 bg-red-50">
+                            <AlertTriangle className="w-16 h-16 mb-4" />
+                            <h3 className="font-bold text-lg">Analysis Failed</h3>
+                            <p className="text-sm opacity-80 mt-2 text-center">{result.error}</p>
+                            <p className="text-xs mt-4 bg-white px-3 py-1 rounded border border-red-100">Try uploading a valid JPG/PNG</p>
+                        </div>
+                    )}
+
+                    {!loading && result && !result.error && (
                         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
 
                             {/* Main Verdict Card */}
